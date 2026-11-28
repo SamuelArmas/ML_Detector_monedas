@@ -1,0 +1,23 @@
+# Entornos virtuales y caches Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Datasets temporales / generados localmente (pesados)
+dataset_yolo/
+dataset_yolo_aug/
+dataset_demo_100pct/
+runs_experimentos/
+MiniApp_Local/_autolabel_tmp/
+respaldo_heic/
+*.cache
+
+# Pesos descargados base y ZIP grande (subir ZIP a Google Drive para Colab si supera limite)
+yolo11n.pt
+yolo26n.pt
+*.zip
+
+# Fotos crudas originales (opcional: comenta esta linea si deseas subirlas a GitHub)
+monedas/

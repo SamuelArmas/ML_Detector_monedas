@@ -1,0 +1,4 @@
+1_peso
+2_pesos
+5_pesos
+10_pesos

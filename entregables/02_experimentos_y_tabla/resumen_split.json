@@ -1,0 +1,65 @@
+{
+  "split_strategy": "Separación estricta por sesión/carpeta (0 sesiones compartidas entre train, val y test)",
+  "raw_splits": {
+    "train": {
+      "folders": [
+        "1",
+        "2",
+        "5",
+        "10",
+        "13_1_1_1_1_2_2_5",
+        "20_5_5_5_2_2_1",
+        "28_10_10_5_2_1",
+        "31_1_1_1_1_1_2_2_2_5_5_10"
+      ],
+      "num_images": 133,
+      "num_instances": 702,
+      "per_class": {
+        "1_peso": 267,
+        "2_pesos": 193,
+        "5_pesos": 169,
+        "10_pesos": 73
+      }
+    },
+    "val": {
+      "folders": [
+        "10_1_1_1_2_5",
+        "50_10_10_10_5_5_2_2_2_2_1_1",
+        "24_10_5_2_2_2_2_1"
+      ],
+      "num_images": 28,
+      "num_instances": 174,
+      "per_class": {
+        "1_peso": 75,
+        "2_pesos": 49,
+        "5_pesos": 33,
+        "10_pesos": 17
+      }
+    },
+    "test": {
+      "folders": [
+        "18_10_5_2_1",
+        "24_5_5_2_2_2_2_1_1_1_1_1_1",
+        "8_5_2_1",
+        "40_10_10_5_5_2_2_2_2_1_1"
+      ],
+      "num_images": 24,
+      "num_instances": 150,
+      "per_class": {
+        "1_peso": 56,
+        "2_pesos": 48,
+        "5_pesos": 32,
+        "10_pesos": 14
+      }
+    }
+  },
+  "augmented_train_extra_images": 266,
+  "augmented_train_total_images": 399,
+  "augmented_train_extra_instances": {
+    "1_peso": 539,
+    "2_pesos": 386,
+    "5_pesos": 338,
+    "10_pesos": 146
+  },
+  "colab_zip_mb": 89.87
+}

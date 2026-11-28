@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniApp Local · Etiquetador de Monedas Mexicanas</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🪙</span>
+      <div>
+        <h1>Etiquetador YOLO · Monedas MXN</h1>
+        <div class="subinfo">
+          <span id="gpu-badge" class="badge">Detectando GPU...</span>
+          <span id="progress-text">Cargando dataset...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btn-propose-singles" class="btn btn-secondary" title="Detecta automáticamente las monedas en las 43 fotos individuales para revisar rápido">
+        ✨ Pre-etiquetar individuales
+      </button>
+      <button id="btn-autolabel" class="btn btn-accent" title="Entrena YOLO11n rápido con tus fotos verificadas y pre-etiqueta las restantes">
+        🤖 Auto-etiquetar con YOLO
+      </button>
+    </div>
+  </header>
+
+  <div id="autolabel-banner" class="autolabel-banner hidden">
+    <div class="autolabel-row">
+      <span id="autolabel-msg">Procesando...</span>
+      <span id="autolabel-pct">0%</span>
+    </div>
+    <div class="progress-bar small"><div id="autolabel-fill"></div></div>
+  </div>
+
+  <main class="workspace">
+    <!-- Sidebar izquierda: lista de imágenes -->
+    <aside class="sidebar-left">
+      <div class="filters">
+        <select id="folder-select" class="select">
+          <option value="ALL">Todas las carpetas</option>
+        </select>
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all">Todas</button>
+          <button class="tab" data-filter="todo">Faltan</button>
+          <button class="tab" data-filter="auto_revisar">Revisar</button>
+          <button class="tab" data-filter="completa">Listas</button>
+        </div>
+      </div>
+      <div id="image-list" class="image-list"></div>
+    </aside>
+
+    <!-- Centro: validador + controles + canvas -->
+    <section class="editor-area">
+      <div id="validator-bar" class="validator-bar">
+        <div class="file-title">
+          <span id="current-folder" class="folder-pill">-</span>
+          <span id="current-filename">-</span>
+          <span id="current-status-pill" class="status-pill">-</span>
+        </div>
+        <div id="denom-pills" class="denom-pills"></div>
+        <div id="total-pill" class="total-pill">Total: $0</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="class-picker" id="class-picker"></div>
+        <div class="toolbar-actions">
+          <button id="btn-suggest" class="btn btn-secondary" title="Sugerir cajas con OpenCV (Tecla S)">✨ Sugerir (S)</button>
+          <button id="btn-undo" class="btn btn-secondary" title="Deshacer (Ctrl+Z)">↶ Deshacer</button>
+          <button id="btn-clear" class="btn btn-danger-outline" title="Borrar todas las cajas de esta foto">🗑 Limpiar</button>
+          <button id="btn-reset-zoom" class="btn btn-secondary" title="Restablecer zoom (R)">🔍 100%</button>
+          <div class="nav-group">
+            <button id="btn-prev" class="btn btn-secondary" title="Anterior (←)">←</button>
+            <button id="btn-save-next" class="btn btn-primary" title="Guardar como verificada y pasar a la siguiente (Enter)">
+              ✅ Guardar y Siguiente (Enter)
+            </button>
+            <button id="btn-next" class="btn btn-secondary" title="Siguiente sin guardar (→)">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-container" id="canvas-container">
+        <canvas id="canvas"></canvas>
+        <div id="toast" class="toast hidden"></div>
+      </div>
+    </section>
+
+    <!-- Sidebar derecha: cajas y atajos -->
+    <aside class="sidebar-right">
+      <div class="panel">
+        <h3>Cajas en esta foto (<span id="box-count">0</span>)</h3>
+        <div id="box-list" class="box-list"></div>
+      </div>
+
+      <div class="panel shortcuts">
+        <h3>Atajos rápidos</h3>
+        <ul>
+          <li><kbd>Arrastrar</kbd> Dibujar caja nueva</li>
+          <li><kbd>Clic caja</kbd> Seleccionar / Mover / Redimensionar</li>
+          <li><kbd>1</kbd> <kbd>2</kbd> <kbd>5</kbd> <kbd>0</kbd> Elegir o cambiar clase ($1, $2, $5, $10)</li>
+          <li><kbd>S</kbd> Sugerir cajas (OpenCV)</li>
+          <li><kbd>Enter</kbd> Guardar verificada y siguiente</li>
+          <li><kbd>←</kbd> / <kbd>→</kbd> Anterior / Siguiente</li>
+          <li><kbd>Del</kbd> Borrar caja seleccionada</li>
+          <li><kbd>Ctrl+Z</kbd> Deshacer</li>
+          <li><kbd>Rueda</kbd> Zoom · <kbd>Clic der.</kbd> Mover vista · <kbd>R</kbd> Reset zoom</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

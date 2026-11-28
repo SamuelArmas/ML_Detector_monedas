@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISOR MXN // Consola de Procesamiento</title>
+  <link rel="stylesheet" href="/static/industrial.css" />
+</head>
+<body class="monitor-body">
+  <header class="hdr">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <!-- Fine-line monochrome coin reticle icon -->
+        <svg class="icon icon-lg" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="5"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">VISOR MXN // MONITOR</div>
+        <div class="brand-sub" id="gpu-label">INICIALIZANDO MOTOR DE INFERENCIA...</div>
+      </div>
+    </div>
+
+    <div class="telemetry-strip">
+      <div class="chip">
+        <span class="led" id="ws-led"></span>
+        <span>SERVIDOR</span>
+        <strong id="ws-state">CONECTANDO</strong>
+      </div>
+      <div class="chip">
+        <span class="led" id="cam-led"></span>
+        <span>CAMARA MOVIL</span>
+        <strong id="cam-state">EN ESPERA</strong>
+      </div>
+      <div class="chip">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path></svg>
+        <strong id="latency-readout">-- ms</strong>
+        <span>|</span>
+        <strong id="fps-readout">0.0 FPS</strong>
+      </div>
+    </div>
+
+    <div class="model-bar">
+      <select id="model-select" class="select-ind" title="Cambiar modelo de inferencia en vivo"></select>
+      <button id="btn-refresh-models" class="btn btn-icon" title="Actualizar lista de modelos">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <path d="M21 3v6h-6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="monitor-grid">
+    <!-- Viewport principal de procesamiento -->
+    <section class="viewport-col">
+      <div class="viewport-toolbar">
+        <span id="viewport-meta">FLUJO DE PROCESAMIENTO EN TIEMPO REAL // CONTORNOS Y DENOMINACIONES</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="file" id="file-test-input" accept="image/*" class="hidden" />
+          <button id="btn-test-image" class="btn">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            PROBAR IMAGEN
+          </button>
+        </div>
+      </div>
+
+      <div class="viewport-stage">
+        <div class="frame-shell">
+          <img id="live-frame" alt="Flujo procesado por YOLO26n" />
+          <div id="empty-state" class="empty-state">
+            <svg class="icon icon-xl" viewBox="0 0 24 24">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 6v2M12 16v2M6 12h2M16 12h2"></path>
+            </svg>
+            <h2>ESPERANDO SENAL DE CAMARA</h2>
+            <p>
+              Escanea el codigo QR del panel derecho desde tu telefono o abre la pagina movil conectada
+              al tunel activo. El procesamiento visual y los contornos apareceran aqui en tiempo real.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel lateral de telemetria y control -->
+    <aside class="side-col">
+      <!-- Resultado total -->
+      <section class="card">
+        <div class="card-hdr">
+          <span class="card-title">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"></path>
+              <path d="M12 6v12"></path>
+            </svg>
+            CONTEO ACUMULADO
+          </span>
+          <span class="brand-sub" id="smooth-badge">SUAVIZADO: ON</span>
+        </div>
+
+        <div class="readout-box">
+          <div>
+            <span class="readout-total" id="total-pesos">$0</span>
+            <span class="readout-currency">MXN</span>
+          </div>
+          <div class="readout-coins">
+            <span class="num" id="total-coins">0</span>
+            <span class="lbl">MONEDAS</span>
+          </div>
+        </div>
+
+        <div class="denom-grid">
+          <div class="denom-cell" data-d="1">
+            <div class="d-val">$1</div>
+            <div class="d-cnt" id="cnt-1">0</div>
+            <div class="d-sub" id="sub-1">$0</div>
+          </div>
+          <div class="denom-cell" data-d="2">
+            <div class="d-val">$2</div>
+            <div class="d-cnt" id="cnt-2">0</div>
+            <div class="d-sub" id="sub-2">$0</div>
+          </div>
+          <div class="denom-cell" data-d="5">
+            <div class="d-val">$5</div>
+            <div class="d-cnt" id="cnt-5">0</div>
+            <div class="d-sub" id="sub-5">$0</div>
+          </div>
+          <div class="denom-cell" data-d="10">
+            <div class="d-val">$10</div>
+            <div class="d-cnt" id="cnt-10">0</div>
+            <div class="d-sub" id="sub-10">$0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detecciones con probabilidad -->
+      <section class="card">
+        <div class="card-hdr">
+          <span class="card-title">
+            <svg class="icon" viewBox="0 0 24 24">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="14" y2="18"></line>
+            </svg>
+            DETECCIONES Y CONFIANZA
+          </span>
+          <span class="brand-sub" id="det-count-lbl">0 OBJ</span>
+        </div>
+        <div id="det-list" class="det-list">
+          <div class="hint-text">Sin detecciones activas.</div>
+        </div>
+      </section>
+
+      <!-- Parametros de inferencia -->
+      <section class="card">
+        <div class="card-hdr">
+          <span class="card-title">
+            <svg class="icon" viewBox="0 0 24 24">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="2" y1="14" x2="6" y2="14"></line>
+              <line x1="10" y1="8" x2="14" y2="8"></line>
+              <line x1="18" y1="16" x2="22" y2="16"></line>
+            </svg>
+            PARAMETROS DE INFERENCIA
+          </span>
+        </div>
+
+        <div class="ctrl-row">
+          <span>Umbral de confianza</span>
+          <span class="ctrl-val" id="conf-val">0.35</span>
+        </div>
+        <div class="ctrl-row">
+          <input type="range" id="conf-slider" min="0.20" max="0.85" step="0.05" value="0.35" />
+        </div>
+        <div class="ctrl-row">
+          <span>Suavizado temporal (5 cuadros)</span>
+          <input type="checkbox" id="chk-smooth" class="toggle" checked />
+        </div>
+        <div class="ctrl-row">
+          <span>NMS agnostico (evitar dobles)</span>
+          <input type="checkbox" id="chk-agnostic" class="toggle" checked />
+        </div>
+      </section>
+
+      <!-- Enlace movil y QR -->
+      <section class="card">
+        <div class="card-hdr">
+          <span class="card-title">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"></path>
+            </svg>
+            ENLACE MOVIL (CAMARA)
+          </span>
+        </div>
+
+        <div class="link-stack">
+          <div class="link-row">
+            <input id="input-tunnel-url" class="input-ind" placeholder="URL del tunel https://...trycloudflare.com" />
+            <button id="btn-save-link" class="btn btn-primary">APLICAR</button>
+          </div>
+          <div class="link-row">
+            <input id="input-gh-url" class="input-ind" placeholder="URL fija GitHub Pages (opcional)" />
+            <button id="btn-copy-mobile" class="btn">COPIAR</button>
+          </div>
+          <div class="qr-box">
+            <img id="qr-img" alt="Codigo QR para conectar telefono" />
+            <div class="qr-info">
+              <div id="qr-caption">Inicia el tunel HTTPS o pega la URL del tunel para generar el acceso movil.</div>
+              <code id="mobile-url-text"></code>
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/static/monitor.js"></script>
+</body>
+</html>

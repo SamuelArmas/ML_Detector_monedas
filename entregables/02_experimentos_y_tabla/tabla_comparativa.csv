@@ -1,0 +1,6 @@
+Experimento,Modelo,Preentrenado,Capas_Congeladas,Aumento_Datos,Tiempo_Entrenamiento_s,Val_Precision,Val_Recall,Val_mAP50,Val_mAP50_95,Test_Precision,Test_Recall,Test_mAP50,Test_mAP50_95,Conf_Calibrada,Test_Suma_Exacta_Pct,Test_MAE_Pesos
+YOLO26n desde cero (sin aumento),YOLO26n,No (desde cero),0,No,299.9,0.4922,0.3133,0.3786,0.3055,0.6644,0.2218,0.236,0.163,0.6,4.17,14.583
+YOLO26n desde cero (con aumento),YOLO26n,No (desde cero),0,Sí (Albumentations + YOLO),895.0,0.8227,0.4849,0.5287,0.3095,0.3659,0.2795,0.2814,0.1737,0.3,25.0,8.708
+YOLO26n preentrenado COCO (sin aumento),YOLO26n,Sí (COCO),0,No,278.9,0.6305,0.7154,0.7762,0.7531,0.6003,0.6099,0.5548,0.5108,0.3,25.0,5.167
+YOLO26n transferencia congelada (con aumento),YOLO26n,Sí (COCO),10,Sí (Albumentations + YOLO),802.1,0.7532,0.6565,0.6722,0.4921,0.6493,0.6011,0.6085,0.2981,0.3,12.5,4.375
+YOLO26n ajuste fino completo (con aumento),YOLO26n,Sí (COCO),0,Sí (Albumentations + YOLO),900.5,0.9479,0.9349,0.9877,0.8954,0.8121,0.832,0.8384,0.77,0.3,25.0,2.167
